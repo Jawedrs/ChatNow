@@ -4,6 +4,10 @@ A real-time 1:1 and group chat app built with **React Native (Expo) + TypeScript
 
 Features: email and phone OTP sign-in, 1:1 and group chats, live messages, typing indicators, read receipts (✓ sent, ✓✓ read), online / last-seen presence, image sharing, push notifications for new messages, paginated message history, and offline sending (messages queue and sync when back online).
 
+## Screenshots
+
+_Add screenshots to `docs/screenshots/` and link them here._
+
 ---
 
 ## Run it
@@ -158,16 +162,10 @@ Only members can read a chat or its messages; you can only send as yourself; mem
 
 ---
 
-## Interview cheat sheet
+## Roadmap
 
-**How do you keep long chats fast?** Pagination: one live page plus older pages fetched on demand, an inverted FlatList, memoised bubbles, cached images.
-
-**How do read receipts work?** A `lastRead` timestamp per member on the chat doc, compared with each message's `createdAt`. One write per chat open instead of one per message.
-
-**What happens offline?** Firestore's local cache shows old messages, new ones are queued (clock icon) and sync automatically when the connection returns.
-
-**Why a Cloud Function for push?** Sending needs server credentials; the trigger also guarantees a push for every message, even if the sender's app closes right after sending.
-
-**What's the difference between EAS Build and EAS Update?** Build makes a new native binary (needed when native code or config changes). Update ships only a new JavaScript bundle to existing builds with the same runtime version, in minutes, without a store review.
-
-**What would you improve?** RTDB-backed presence, unread counts via a Cloud Function, message reactions and replies, image thumbnails generated server-side, and tests with the Firebase emulator suite.
+- Presence backed by Realtime Database `onDisconnect()`
+- Unread counts maintained by a Cloud Function
+- Message reactions and replies
+- Server-generated image thumbnails
+- Tests against the Firebase Emulator Suite
